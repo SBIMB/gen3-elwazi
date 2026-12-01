@@ -59,7 +59,7 @@ helm repo update
 
 ### Create `elasticsearch-values.yaml`
 
-Store this alongside your main `values.yaml` in the repo. This is the single source of truth for the ES deployment — do not use `--set` flags for one-off changes that should persist.
+Store this alongside the main `values.yaml` in the repo. This is the single source of truth for the ES deployment — do not use `--set` flags for one-off changes that should persist.
 
 ```yaml
 # elasticsearch-values.yaml

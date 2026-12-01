@@ -15,3 +15,8 @@ because a default helm chart was deployed, overlaying both deployments.
 * Grafana dashboard now points to a local host on the same IP: 146.141.240.78.
 * This needs to get routed via an *A Record* but this should be contacted through Wits ICT
 * Security must be added such that we have `HTTPS` - this can be the `wits-tls-secret` on the cluster, which is the same certifications for the webiste. Grafana dashboard should be tied to Gen3 access.
+
+
+**02/10/2026**
+* Separation of `values.yaml` into different config files to be applied when running helm upgrades
+* Testing with increased users/load

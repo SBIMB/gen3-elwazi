@@ -19,8 +19,8 @@ As more data is added, the initial 2 Ti allocation will eventually become indade
 3. Use a Helm upgrade to pass in the new size to the MinIO deployment 
     ``` 
       helm upgrade gen3-minio minio/minio \
-    --set rootUser=admin \
-    --set rootPassword=Gen3StorageAdmin2026! \
+    --set rootUser=***** \
+    --set rootPassword=***** \
     --set persistence.storageClass=longhorn \
     --set persistence.size=3.5Ti \
     --set mode=standalone 

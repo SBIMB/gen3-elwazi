@@ -164,3 +164,30 @@ Restart the frontend services to clear cached schemas and render the new data:
 kubectl rollout restart deployment/guppy
 kubectl rollout restart deployment/portal-deployment
 ```
+
+### Troubleshooting: "Export to Workspace" 403 Forbidden
+
+**Symptom:** 
+Clicking "Export to Workspace" in the Data Portal fails, and the browser console shows a `403 (Forbidden)` error from the `/manifests/` endpoint.
+
+**Root Cause:** 
+Unlike AWS cloud deployments where Terraform automatically provisions S3 buckets, local k3s deployments require manual creation of the target bucket defined in the Manifestservice configuration (e.g., `madiva-manifests`). If the bucket does not exist, MinIO rejects the Manifestservice's attempt to drop the JSON file.
+
+**Resolution:**
+Create the missing bucket directly inside the MinIO pod using the MinIO Client (`mc`) and your base64-decoded root credentials from the MinIO Kubernetes secret.
+
+1. Exec into the MinIO pod:
+   ```bash
+   kubectl exec -it deployment/gen3-minio -- sh
+Authenticate the local client using your root credentials:
+
+```Bash
+mc alias set myminio http://localhost:9000 <decoded-rootUser> <decoded-rootPassword>
+```
+
+Create the configured manifests bucket:
+
+```bash
+mc mb myminio/madiva-manifests
+```
+Exit the pod. The "Export to Workspace" button will now successfully write to this bucket.
